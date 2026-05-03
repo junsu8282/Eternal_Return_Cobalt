@@ -21,6 +21,7 @@ public class CameraController : MonoBehaviour
     bool _isAngleLerp = true;
     float _zoomSpeed = 0f;
     float _lerpSpeed = 0f;
+    bool _isLerpComplete = false;
 
     [SerializeField]
     GameObject _player = null;
@@ -214,6 +215,7 @@ public class CameraController : MonoBehaviour
             StopCoroutine(_zoomCoroutine);
         StartCoroutine(CameraZoomIn());
     }
+
     private IEnumerator CameraZoomIn()
     {
         Vector3 startPosition = transform.position;
